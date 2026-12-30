@@ -1,0 +1,272 @@
+{
+  "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "read": "2026-12-30",
+  "unit": "millionths of a millionth of a US dollar, for one token, second or character",
+  "models": {
+    "@cf/meta/llama-3.2-1b-instruct": {
+      "tokens_in": 27000,
+      "tokens_out": 201000
+    },
+    "@cf/meta/llama-3.2-3b-instruct": {
+      "tokens_in": 51000,
+      "tokens_out": 335000
+    },
+    "@cf/meta/llama-3.1-8b-instruct-fp8-fast": {
+      "tokens_in": 45000,
+      "tokens_out": 384000
+    },
+    "@cf/meta/llama-3.2-11b-vision-instruct": {
+      "tokens_in": 49000,
+      "tokens_out": 676000
+    },
+    "@cf/meta/llama-3.1-70b-instruct-fp8-fast": {
+      "tokens_in": 293000,
+      "tokens_out": 2253000
+    },
+    "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "tokens_in": 293000,
+      "tokens_out": 2253000
+    },
+    "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b": {
+      "tokens_in": 497000,
+      "tokens_out": 4881000
+    },
+    "@cf/deepseek-ai/deepseek-v4-flash-0731": {
+      "tokens_in": 440000,
+      "tokens_cached_in": 14000,
+      "tokens_out": 1320000
+    },
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1017": {
+      "tokens_in": 300000,
+      "tokens_cached_in": 6000,
+      "tokens_out": 1200000
+    },
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214": {
+      "tokens_in": 300000,
+      "tokens_cached_in": 6000,
+      "tokens_out": 1200000
+    },
+    "@cf/deepseek-ai/deepseek-v4-pro-0813": {
+      "tokens_in": 1320000,
+      "tokens_cached_in": 44000,
+      "tokens_out": 3960000
+    },
+    "@cf/mistral/mistral-7b-instruct-v0.1": {
+      "tokens_in": 110000,
+      "tokens_out": 190000
+    },
+    "@cf/mistralai/mistral-small-3.1-24b-instruct": {
+      "tokens_in": 351000,
+      "tokens_out": 555000
+    },
+    "@cf/meta/llama-3.1-8b-instruct": {
+      "tokens_in": 282000,
+      "tokens_out": 827000
+    },
+    "@cf/meta/llama-3.1-8b-instruct-fp8": {
+      "tokens_in": 152000,
+      "tokens_out": 287000
+    },
+    "@cf/meta/llama-3.1-8b-instruct-awq": {
+      "tokens_in": 123000,
+      "tokens_out": 266000
+    },
+    "@cf/meta/llama-3-8b-instruct": {
+      "tokens_in": 282000,
+      "tokens_out": 827000
+    },
+    "@cf/meta/llama-3-8b-instruct-awq": {
+      "tokens_in": 123000,
+      "tokens_out": 266000
+    },
+    "@cf/meta/llama-2-7b-chat-fp16": {
+      "tokens_in": 556000,
+      "tokens_out": 6667000
+    },
+    "@cf/meta/llama-guard-3-8b": {
+      "tokens_in": 484000,
+      "tokens_out": 30000
+    },
+    "@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "tokens_in": 270000,
+      "tokens_out": 850000
+    },
+    "@cf/google/gemma-3-12b-it": {
+      "tokens_in": 345000,
+      "tokens_out": 556000
+    },
+    "@cf/qwen/qwq-32b": {
+      "tokens_in": 660000,
+      "tokens_out": 1000000
+    },
+    "@cf/qwen/qwen2.5-coder-32b-instruct": {
+      "tokens_in": 660000,
+      "tokens_out": 1000000
+    },
+    "@cf/qwen/qwen3-30b-a3b-fp8": {
+      "tokens_in": 51000,
+      "tokens_out": 335000
+    },
+    "@cf/qwen/qwen3.8-27b": {
+      "tokens_in": 450000,
+      "tokens_out": 3200000
+    },
+    "@cf/openai/gpt-oss-120b": {
+      "tokens_in": 350000,
+      "tokens_out": 750000
+    },
+    "@cf/openai/gpt-oss-20b": {
+      "tokens_in": 200000,
+      "tokens_out": 300000
+    },
+    "@cf/aisingapore/gemma-sea-lion-v4-27b-it": {
+      "tokens_in": 351000,
+      "tokens_out": 555000
+    },
+    "@cf/ibm-granite/granite-4.0-h-micro": {
+      "tokens_in": 17000,
+      "tokens_out": 112000
+    },
+    "@cf/zai-org/glm-4.7-flash": {
+      "tokens_in": 60000,
+      "tokens_out": 400000
+    },
+    "@cf/zai-org/glm-5.2": {
+      "tokens_in": 1400000,
+      "tokens_cached_in": 260000,
+      "tokens_out": 4400000
+    },
+    "@cf/zai-org/glm-5.3": {
+      "tokens_in": 1400000,
+      "tokens_cached_in": 260000,
+      "tokens_out": 4400000
+    },
+    "@cf/zai-org/glm-5.3-flash": {
+      "tokens_in": 150000,
+      "tokens_cached_in": 30000,
+      "tokens_out": 500000
+    },
+    "@cf/nvidia/nemotron-3-120b-a12b": {
+      "tokens_in": 500000,
+      "tokens_out": 1500000
+    },
+    "@cf/moonshotai/kimi-k2.5": {
+      "tokens_in": 600000,
+      "tokens_cached_in": 100000,
+      "tokens_out": 3000000
+    },
+    "@cf/moonshotai/kimi-k2.6": {
+      "tokens_in": 950000,
+      "tokens_cached_in": 160000,
+      "tokens_out": 4000000
+    },
+    "@cf/moonshotai/kimi-k2.7-code": {
+      "tokens_in": 950000,
+      "tokens_cached_in": 190000,
+      "tokens_out": 4000000
+    },
+    "@cf/google/gemma-4-26b-a4b-it": {
+      "tokens_in": 100000,
+      "tokens_out": 300000
+    },
+    "@cf/daily-co/phonellm-mini-alpha-2": {
+      "tokens_in": 60000,
+      "tokens_out": 240000
+    },
+    "@cf/thinkingmachines/inkling-2-small": {
+      "tokens_in": 300000,
+      "tokens_cached_in": 100000,
+      "tokens_out": 1000000
+    },
+    "@cf/baai/bge-small-en-v1.5": {
+      "tokens_in": 20000
+    },
+    "@cf/baai/bge-base-en-v1.5": {
+      "tokens_in": 67000
+    },
+    "@cf/baai/bge-large-en-v1.5": {
+      "tokens_in": 204000
+    },
+    "@cf/baai/bge-m3": {
+      "tokens_in": 12000
+    },
+    "@cf/pfnet/plamo-embedding-1b": {
+      "tokens_in": 19000
+    },
+    "@cf/qwen/qwen3-embedding-0.6b": {
+      "tokens_in": 12000
+    },
+    "@cf/google/embeddinggemma-2": {
+      "tokens_in": 1700
+    },
+    "@cf/openai/whisper": {
+      "audio_seconds": 8333333
+    },
+    "@cf/openai/whisper-large-v3-turbo": {
+      "audio_seconds": 8333333
+    },
+    "@cf/myshell-ai/melotts": {
+      "audio_seconds": 3333333
+    },
+    "@cf/deepgram/aura-1": {
+      "characters": 15000000
+    },
+    "@cf/deepgram/nova-3": {
+      "audio_seconds": 86666667
+    },
+    "@cf/deepgram/nova-3:websocket": {
+      "audio_seconds": 153333333
+    },
+    "@cf/pipecat-ai/smart-turn-v2": {
+      "audio_seconds": 5632500
+    },
+    "@cf/deepgram/aura-2-en": {
+      "characters": 30000000
+    },
+    "@cf/deepgram/aura-2-es": {
+      "characters": 30000000
+    },
+    "@cf/deepgram/flux:websocket": {
+      "audio_seconds": 128333333
+    },
+    "@cf/huggingface/distilbert-sst-2-int8": {
+      "tokens_in": 26000
+    },
+    "@cf/baai/bge-reranker-base": {
+      "tokens_in": 3000
+    },
+    "@cf/meta/m2m100-1.2b": {
+      "tokens_in": 342000,
+      "tokens_out": 342000
+    },
+    "@cf/ai4bharat/indictrans2-en-indic-1B": {
+      "tokens_in": 342000,
+      "tokens_out": 342000
+    },
+    "@cf/moondream/moondream3.1-9B-A2B": {
+      "tokens_in": 300000,
+      "tokens_out": 1000000
+    },
+    "@cf/cloudflare/clef-2": {
+      "tokens_in": 240000
+    },
+    "@cf/cloudflare/clef": {
+      "tokens_in": 240000
+    },
+    "@cf/cloudflare/clef-omni": {
+      "tokens_in": 150000
+    },
+    "@cf/cloudflare/clef-flash": {
+      "tokens_in": 38000
+    },
+    "@cf/cloudflare/clairic": {
+      "tokens_in": 240000
+    },
+    "@cf/cloudflare/clairic-flash": {
+      "tokens_in": 100000
+    },
+    "@cf/deepgram/flux": {
+      "audio_seconds": 128333333
+    }
+  }
+}
