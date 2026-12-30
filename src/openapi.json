@@ -1,0 +1,102 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flisk Usage",
+    "version": "1.0.0",
+    "description": "What each person used across Flisk, in totals for each day, and what it is worth at list price. A person sees their own on https://platform.flisk.si/usage. Products report over a Cloudflare binding, which is not part of this API.",
+    "license": { "name": "MIT", "identifier": "MIT" }
+  },
+  "servers": [{ "url": "https://usage.flisk.si" }],
+  "paths": {
+    "/service/usage": {
+      "get": {
+        "operationId": "readUsage",
+        "summary": "What one person used. Only for Flisk Platform and Flisk Connectors, for that person",
+        "security": [{ "service": [] }],
+        "parameters": [{ "name": "days", "in": "query", "description": "How many days, today included. Days are kept for 13 months.", "schema": { "type": "integer", "minimum": 1, "maximum": 400, "default": 30 } }],
+        "responses": {
+          "200": { "description": "The days, and one sum for each way to pay", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usage" } } } },
+          "400": { "$ref": "#/components/responses/Refused" },
+          "401": { "$ref": "#/components/responses/Refused" },
+          "403": { "$ref": "#/components/responses/Refused" }
+        }
+      }
+    },
+    "/prices": {
+      "get": {
+        "operationId": "readPrices",
+        "summary": "The price list, as Cloudflare publishes it",
+        "security": [],
+        "responses": { "200": { "description": "For each model, the price of one token, second or character", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Prices" } } } } }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "health",
+        "summary": "Whether the service answers",
+        "security": [],
+        "responses": { "200": { "description": "It does", "content": { "application/json": { "schema": { "type": "object", "properties": { "ok": { "const": true } }, "required": ["ok"] } } } } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": { "service": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT", "description": "A signed token of one Flisk service, for one person and one action, that lasts 60 seconds (flisk-sh/connectors ADR 0129)." } },
+    "responses": { "Refused": { "description": "Why not", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } },
+    "schemas": {
+      "Usage": {
+        "type": "object",
+        "required": ["from", "to", "currency", "totals", "days"],
+        "properties": {
+          "from": { "type": "string", "format": "date" },
+          "to": { "type": "string", "format": "date" },
+          "currency": { "const": "USD" },
+          "totals": {
+            "type": "object",
+            "description": "Never add these three together: Flisk pays the first, the person's own account pays the second, and a plan already covers the third.",
+            "required": ["flisk", "own_account", "plan"],
+            "properties": { "flisk": { "$ref": "#/components/schemas/Total" }, "own_account": { "$ref": "#/components/schemas/Total" }, "plan": { "$ref": "#/components/schemas/Total" } }
+          },
+          "days": { "type": "array", "items": { "$ref": "#/components/schemas/Day" } }
+        }
+      },
+      "Total": {
+        "type": "object",
+        "required": ["usd", "without_price", "amounts"],
+        "properties": {
+          "usd": { "type": "number", "description": "An estimate from list prices. What has no price is not in it." },
+          "without_price": { "type": "integer", "description": "How many rows of days have no price" },
+          "amounts": { "type": "object", "additionalProperties": { "type": "integer" } }
+        }
+      },
+      "Day": {
+        "type": "object",
+        "required": ["day", "app", "team", "project", "meter", "model", "provider", "pays", "how", "amount", "usd"],
+        "properties": {
+          "day": { "type": "string", "format": "date" },
+          "app": { "type": "string", "description": "The Flisk product that reported it" },
+          "team": { "type": "string" },
+          "project": { "type": "string" },
+          "meter": { "enum": ["tokens_in", "tokens_cached_in", "tokens_out", "calls", "audio_seconds", "characters", "images", "computer_seconds"] },
+          "model": { "type": "string" },
+          "provider": { "type": "string" },
+          "pays": { "enum": ["flisk", "own_account", "plan"] },
+          "how": { "enum": ["reported", "estimated", "at_most"] },
+          "amount": { "type": "integer" },
+          "usd": { "type": ["number", "null"], "description": "At the price of the day it was counted. Null when it has no price." }
+        }
+      },
+      "Prices": {
+        "type": "object",
+        "required": ["source", "read", "unit", "models", "kept_months"],
+        "properties": {
+          "source": { "type": "string", "format": "uri" },
+          "read": { "type": "string", "format": "date" },
+          "unit": { "type": "string" },
+          "models": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "integer" } } },
+          "kept_months": { "type": "integer" }
+        }
+      },
+      "Error": { "type": "object", "required": ["error"], "properties": { "error": { "type": "object", "required": ["code", "message"], "properties": { "code": { "type": "string" }, "message": { "type": "string" } } } } }
+    }
+  }
+}

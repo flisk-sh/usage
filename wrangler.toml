@@ -1,0 +1,33 @@
+# usage.flisk.si: what each person used across Flisk (flisk-sh/connectors ADR 0177). No pages of its own: Flisk Platform shows it.
+name = "flisk-usage"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+routes = [{ pattern = "usage.flisk.si", custom_domain = true }]
+
+# One object with its own SQLite for each person, in the EU: all D1 databases of the free plan are used (docs/adr/0001).
+[[durable_objects.bindings]]
+name = "PEOPLE"
+class_name = "Person"
+
+# Counts deletions and remembers used tokens. One for the whole service.
+[[durable_objects.bindings]]
+name = "DELETIONS"
+class_name = "Deletions"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Person", "Deletions"]
+
+[vars]
+PUBLIC_ORIGIN = "https://usage.flisk.si"
+
+# Secrets, all set by flisk-sh/secrets: FS1_PUB_<CALLER>_<time>, the public keys of the services that may ask (src/callers.js).
+
+# The commit of this version: the shared deploy tags it.
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+# Stored logs: errors and console lines, not a record of every request (invocation_logs).
+[observability.logs]
+enabled = true
+invocation_logs = false
