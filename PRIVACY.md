@@ -21,4 +21,4 @@ When you delete your data, your GitHub number and a used one-time code stay unti
 
 ## Get a copy, or delete it
 
-On [account.flisk.si/your-data](https://account.flisk.si/your-data), or write to [hello@flisk.sh](mailto:hello@flisk.sh). Copies in Cloudflare's backups cannot be deleted one by one. They expire by themselves within 30 days.
+On [account.flisk.si/your-data](https://account.flisk.si/your-data), or write to [hello@flisk.si](mailto:hello@flisk.si). Copies in Cloudflare's backups cannot be deleted one by one. They expire by themselves within 30 days.
