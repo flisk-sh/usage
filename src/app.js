@@ -59,7 +59,7 @@ async function readUsage(request, env, now) {
   const count = /^\d{1,3}$/.test(asked) ? Number(asked) : 0;
   if (count < 1 || count > MAX_DAYS) return refuse(400, 'bad_days', `days must be a whole number from 1 to ${MAX_DAYS}.`);
   const day = (t) => new Date(t).toISOString().slice(0, 10);
-  const from = [day(now - (count - 1) * DAY), firstDay(now)].sort()[1];
+  const from = [day(now - (count - 1) * DAY), firstDay(now)].sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0))[1];
   const to = day(now);
   const days = await objectOf(env, who.githubId).read(from, to);
   return answer({ from, to, currency: 'USD', totals: totalsOf(days), days });
