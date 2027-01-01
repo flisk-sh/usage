@@ -93,7 +93,7 @@ const OPEN = {
   '/healthz': () => answer({ ok: true }),
   '/prices': () => answer({ ...PRICES, kept_months: KEEP_MONTHS }),
   '/openapi.json': () => answer(openapi),
-  '/': () => Response.redirect(SCREEN, 302),
+  '/': () => Response.redirect(SCREEN, 301),
 };
 
 export async function handle(request, env, now = Date.now()) {
