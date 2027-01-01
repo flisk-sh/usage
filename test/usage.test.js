@@ -213,3 +213,8 @@ test('the open addresses, and nothing else', async () => {
   expect((await get('/constructor')).status).toBe(404);
   expect((await get('/healthz', 'POST')).status).toBe(405);
 });
+
+test('the front page sends visitors to the screen for good, as a search engine reads it', async () => {
+  const res = await handle(new Request(`${HOST}/`), world().env, NOW);
+  expect([res.status, res.headers.get('location')]).toEqual([301, 'https://platform.flisk.si/usage']);
+});
